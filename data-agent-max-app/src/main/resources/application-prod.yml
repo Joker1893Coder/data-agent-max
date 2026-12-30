@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 20
+max:
+  data:
+    seed-enabled: false
+  security:
+    cookie-secure: true
+    bootstrap-admin-password: ${MAX_ADMIN_PASSWORD}
+  query:
+    cache-seconds: 30
+logging:
+  level:
+    root: WARN
+    com.alibaba.cloud.ai.dataagent.max: INFO
