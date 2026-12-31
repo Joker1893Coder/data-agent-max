@@ -1,4 +1,4 @@
-import { escapeHtml, formatCompactNumber, formatNumber } from './utils.js?v=4.0.0';
+import { escapeHtml, formatCompactNumber, formatNumber } from './utils.js?v=5.0.0';
 
 export const CHART_COLORS = Object.freeze(['#5b6cff', '#16b8a6', '#f59e5b', '#8b5cf6', '#3b9eff', '#ec6a8a', '#94a3b8']);
 

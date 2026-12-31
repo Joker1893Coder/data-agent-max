@@ -1,9 +1,9 @@
-import { resultChart } from '../core/charts.js?v=4.0.0';
-import { badge, copyText, emptyState, pageHeader, resultTable, toast } from '../core/components.js?v=4.0.0';
-import { icon } from '../core/icons.js?v=4.0.0';
-import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=4.0.0';
-import { can } from '../core/permissions.js?v=4.0.0';
-import { escapeHtml, formatDate, formatNumber, safeJson } from '../core/utils.js?v=4.0.0';
+import { resultChart } from '../core/charts.js?v=5.0.0';
+import { badge, copyText, emptyState, pageHeader, resultTable, toast } from '../core/components.js?v=5.0.0';
+import { icon } from '../core/icons.js?v=5.0.0';
+import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=5.0.0';
+import { can } from '../core/permissions.js?v=5.0.0';
+import { escapeHtml, formatDate, formatNumber, safeJson } from '../core/utils.js?v=5.0.0';
 
 const SUGGESTIONS = Object.freeze([
   '各地区的营业收入和订单量表现如何？',

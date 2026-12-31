@@ -1,7 +1,7 @@
-import { badge, bindRetry, confirmDialog, emptyState, pageHeader, skeletonPage, toast } from '../core/components.js?v=4.0.0';
-import { icon } from '../core/icons.js?v=4.0.0';
-import { can, policyAllows } from '../core/permissions.js?v=4.0.0';
-import { escapeHtml, ROLE_LABELS } from '../core/utils.js?v=4.0.0';
+import { badge, bindRetry, confirmDialog, emptyState, pageHeader, skeletonPage, toast } from '../core/components.js?v=5.0.0';
+import { icon } from '../core/icons.js?v=5.0.0';
+import { can, policyAllows } from '../core/permissions.js?v=5.0.0';
+import { escapeHtml, ROLE_LABELS } from '../core/utils.js?v=5.0.0';
 
 export const POLICY_ROLES = Object.freeze(['ADMIN', 'DATA_ENGINEER', 'DATA_STEWARD', 'ANALYST', 'VIEWER']);
 const RESOURCE_LABELS = Object.freeze({
@@ -10,6 +10,8 @@ const RESOURCE_LABELS = Object.freeze({
   datasources: '数据源', clusters: '集群管理', models: '模型中心', users: '用户权限', permissions: '权限策略', audit: '审计追踪', system: '系统状态',
   agent: '自主分析 Agent', semantic: '语义视图', fusion: '跨源融合与 RAG', deliverables: '分析交付中心',
   skills: '技能自动化', traces: '执行轨迹与证据', domains: '业务域与知识隔离',
+  cluster_ops: '集群专业运维', assets: '统一资产 360', modeling: '数仓建模',
+  orchestration: '任务编排与血缘', ai_scenarios: 'AI 分析场景',
 });
 const ACTION_LABELS = Object.freeze({
   view: '查看', execute: '执行', create: '创建', edit: '编辑', delete: '删除', test: '测试', activate: '激活',

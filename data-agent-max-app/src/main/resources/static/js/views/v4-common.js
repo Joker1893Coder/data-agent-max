@@ -1,5 +1,5 @@
-import { badge } from '../core/components.js?v=4.0.0';
-import { escapeHtml, safeJson } from '../core/utils.js?v=4.0.0';
+import { badge } from '../core/components.js?v=5.0.0';
+import { escapeHtml, safeJson } from '../core/utils.js?v=5.0.0';
 
 export const STATUS_LABELS = Object.freeze({
   DRAFT: '草稿', READY: '就绪', RUNNING: '执行中', WAITING_REVIEW: '等待人工复核',

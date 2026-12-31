@@ -1,10 +1,10 @@
-import { lineChart } from '../core/charts.js?v=4.0.0';
-import { badge, bindRetry, dataTable, emptyState, field, openModal, pageHeader, skeletonPage, statCard, toast } from '../core/components.js?v=4.0.0';
-import { icon } from '../core/icons.js?v=4.0.0';
-import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=4.0.0';
-import { can } from '../core/permissions.js?v=4.0.0';
-import { escapeHtml, formatDate, formatNumber } from '../core/utils.js?v=4.0.0';
-import { deliverableExtension, jsonDetails, renderAnalysisLabels, statusBadge } from './v4-common.js?v=4.0.0';
+import { lineChart } from '../core/charts.js?v=5.0.0';
+import { badge, bindRetry, dataTable, emptyState, field, openModal, pageHeader, skeletonPage, statCard, toast } from '../core/components.js?v=5.0.0';
+import { icon } from '../core/icons.js?v=5.0.0';
+import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=5.0.0';
+import { can } from '../core/permissions.js?v=5.0.0';
+import { escapeHtml, formatDate, formatNumber } from '../core/utils.js?v=5.0.0';
+import { deliverableExtension, jsonDetails, renderAnalysisLabels, statusBadge } from './v4-common.js?v=5.0.0';
 
 const FORMATS = Object.freeze([
   { value: 'HTML', label: 'HTML · 可交互网页报告' }, { value: 'MARKDOWN', label: 'Markdown · 可审阅文本' },

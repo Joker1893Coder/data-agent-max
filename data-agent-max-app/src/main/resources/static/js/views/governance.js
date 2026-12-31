@@ -1,8 +1,8 @@
-import { badge, bindRetry, checkbox, confirmDialog, dataTable, emptyState, field, formValues, openModal, pageHeader, skeletonPage, statCard, toast } from '../core/components.js?v=4.0.0';
-import { icon } from '../core/icons.js?v=4.0.0';
-import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=4.0.0';
-import { can } from '../core/permissions.js?v=4.0.0';
-import { asArray, escapeHtml, formatDate, formatNumber, formatPercent } from '../core/utils.js?v=4.0.0';
+import { badge, bindRetry, checkbox, confirmDialog, dataTable, emptyState, field, formValues, openModal, pageHeader, skeletonPage, statCard, toast } from '../core/components.js?v=5.0.0';
+import { icon } from '../core/icons.js?v=5.0.0';
+import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=5.0.0';
+import { can } from '../core/permissions.js?v=5.0.0';
+import { asArray, escapeHtml, formatDate, formatNumber, formatPercent } from '../core/utils.js?v=5.0.0';
 
 const TABS = Object.freeze([
   { id: 'domains', label: '数据域', icon: 'domain' },

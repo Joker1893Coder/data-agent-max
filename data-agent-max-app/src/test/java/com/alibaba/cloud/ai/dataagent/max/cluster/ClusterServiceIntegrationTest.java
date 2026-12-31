@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 import com.alibaba.cloud.ai.dataagent.max.bootstrap.ClusterDemoSeedService;
@@ -54,10 +55,39 @@ class ClusterServiceIntegrationTest {
 
     @BeforeEach
     void clean() {
+        jdbc.update("DELETE FROM cluster_inspection_schedule");
+        jdbc.update("DELETE FROM cluster_inspection");
+        jdbc.update("DELETE FROM cluster_diagnosis");
+        jdbc.update("DELETE FROM cluster_alert");
+        jdbc.update("DELETE FROM cluster_metric");
+        jdbc.update("DELETE FROM cluster_monitor_source");
         jdbc.update("DELETE FROM cluster_operation");
         jdbc.update("DELETE FROM cluster_node");
         jdbc.update("DELETE FROM cluster_service");
         jdbc.update("DELETE FROM bigdata_cluster");
+    }
+
+    @Test
+    void deleteAlsoRemovesOperationalMetadataWithoutTouchingExternalSystems() {
+        ClusterService.ClusterView cluster = clusters.create(input("delete-with-ops", "DEV"));
+        long id = cluster.id();
+        jdbc.update("INSERT INTO cluster_monitor_source(cluster_id,source_type,endpoint_url) VALUES(?,'PROMETHEUS',NULL)", id);
+        jdbc.update("INSERT INTO cluster_metric(cluster_id,metric_name,metric_value,source,recorded_at) "
+                + "VALUES(?,'cpu',50,'TEST',CURRENT_TIMESTAMP)", id);
+        jdbc.update("INSERT INTO cluster_alert(cluster_id,severity,title) VALUES(?,'WARN','test alert')", id);
+        jdbc.update("INSERT INTO cluster_diagnosis(cluster_id,severity,title) VALUES(?,'WARN','test diagnosis')", id);
+        jdbc.update("INSERT INTO cluster_inspection(id,cluster_id,status) VALUES(? ,?,'READY')", UUID.randomUUID().toString(), id);
+        jdbc.update("INSERT INTO cluster_inspection_schedule(cluster_id,enabled) VALUES(?,TRUE)", id);
+
+        clusters.delete(id);
+
+        for (String table : List.of("cluster_monitor_source", "cluster_metric", "cluster_alert", "cluster_diagnosis",
+                "cluster_inspection", "cluster_inspection_schedule")) {
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM " + table + " WHERE cluster_id=?", Long.class, id))
+                    .isZero();
+        }
+        assertThatThrownBy(() -> clusters.get(id)).isInstanceOf(ApiException.class);
+        verifyNoInteractions(manager);
     }
 
     @Test

@@ -1,8 +1,8 @@
-import { badge, bindRetry, checkbox, confirmDialog, emptyState, field, formValues, openModal, pageHeader, skeletonPage, toast } from '../core/components.js?v=4.0.0';
-import { icon } from '../core/icons.js?v=4.0.0';
-import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=4.0.0';
-import { can } from '../core/permissions.js?v=4.0.0';
-import { escapeHtml } from '../core/utils.js?v=4.0.0';
+import { badge, bindRetry, checkbox, confirmDialog, emptyState, field, formValues, openModal, pageHeader, skeletonPage, toast } from '../core/components.js?v=5.0.0';
+import { icon } from '../core/icons.js?v=5.0.0';
+import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=5.0.0';
+import { can } from '../core/permissions.js?v=5.0.0';
+import { escapeHtml } from '../core/utils.js?v=5.0.0';
 
 export const MODEL_PRESETS = Object.freeze([
   { provider: 'DeepSeek', model: 'deepseek-chat', baseUrl: 'https://api.deepseek.com/v1', protocol: 'OPENAI', description: '深度推理与代码能力' },

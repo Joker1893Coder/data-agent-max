@@ -7,6 +7,8 @@
 > v3 新增 `common/pagination`、`cluster`、`ColumnGovernanceService/Controller` 与对应前端组件，设计边界见 [v3 使用与运维指南](V3_GUIDE.md)。
 >
 > v4 新增 `agent`、`semantic`、`fusion`、`delivery`、`automation`、`domain`、`trace` 包及七工作台前端，统一契约见 [v4 接口与安全契约](V4_CONTRACT.md)，调用链和限制见 [v4 七模块使用与运维指南](V4_GUIDE.md)。
+>
+> v5 新增 `clusterops`、`assets`、`modeling`、`orchestration`、`aiscenario` 包及五工作台前端。建议按 Controller → Service → Repository/Client → schema.sql → `views/*.js` → 集成测试的顺序阅读；统一契约见 [v5 接口契约](V5_CONTRACT.md)，外部连接和证据边界见 [v5 使用与运维指南](V5_GUIDE.md)，最终调用链实测见 [v5 最终验证报告](V5_VALIDATION.md)。
 
 ## 1. 先建立正确的代码地图
 

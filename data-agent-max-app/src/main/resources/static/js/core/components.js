@@ -1,5 +1,5 @@
-import { escapeHtml, formatDate, initials, toCSV } from './utils.js?v=4.0.0';
-import { icon } from './icons.js?v=4.0.0';
+import { escapeHtml, formatDate, initials, toCSV } from './utils.js?v=5.0.0';
+import { icon } from './icons.js?v=5.0.0';
 
 export function pageHeader(title, description, actions = '', eyebrow = '') {
   return `<div class="page-header"><div>${eyebrow ? `<div class="eyebrow">${escapeHtml(eyebrow)}</div>` : ''}<h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p></div>${actions ? `<div class="page-actions">${actions}</div>` : ''}</div>`;

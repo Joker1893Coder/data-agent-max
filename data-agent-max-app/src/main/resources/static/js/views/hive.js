@@ -1,8 +1,8 @@
-import { badge, bindRetry, confirmDialog, emptyState, field, openModal, pageHeader, skeletonPage, toast } from '../core/components.js?v=4.0.0';
-import { icon } from '../core/icons.js?v=4.0.0';
-import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=4.0.0';
-import { can } from '../core/permissions.js?v=4.0.0';
-import { asArray, escapeHtml, formatDate, formatNumber, parseTags } from '../core/utils.js?v=4.0.0';
+import { badge, bindRetry, confirmDialog, emptyState, field, openModal, pageHeader, skeletonPage, toast } from '../core/components.js?v=5.0.0';
+import { icon } from '../core/icons.js?v=5.0.0';
+import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=5.0.0';
+import { can } from '../core/permissions.js?v=5.0.0';
+import { asArray, escapeHtml, formatDate, formatNumber, parseTags } from '../core/utils.js?v=5.0.0';
 
 function list(value, keys = []) {
   const direct = asArray(value);

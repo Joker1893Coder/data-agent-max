@@ -1,9 +1,9 @@
-import { badge, bindRetry, checkbox, confirmDialog, dataTable, emptyState, field, formValues, openModal, pageHeader, resultTable, skeletonPage, statCard, toast } from '../core/components.js?v=4.0.0';
-import { icon } from '../core/icons.js?v=4.0.0';
-import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=4.0.0';
-import { can } from '../core/permissions.js?v=4.0.0';
-import { escapeHtml, formatDate, formatNumber } from '../core/utils.js?v=4.0.0';
-import { citationsOf, citationTitle, jsonDetails, normalizeQueryResult } from './v4-common.js?v=4.0.0';
+import { badge, bindRetry, checkbox, confirmDialog, dataTable, emptyState, field, formValues, openModal, pageHeader, resultTable, skeletonPage, statCard, toast } from '../core/components.js?v=5.0.0';
+import { icon } from '../core/icons.js?v=5.0.0';
+import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=5.0.0';
+import { can } from '../core/permissions.js?v=5.0.0';
+import { escapeHtml, formatDate, formatNumber } from '../core/utils.js?v=5.0.0';
+import { citationsOf, citationTitle, jsonDetails, normalizeQueryResult } from './v4-common.js?v=5.0.0';
 
 export function fusionWarnings(result = {}) {
   const warnings = [...(Array.isArray(result.warnings) ? result.warnings : [])];

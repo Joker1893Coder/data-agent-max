@@ -31,7 +31,12 @@ public class OverviewController {
             "cluster_service", "cluster_operation", "hive_column_policy", "hive_column_lineage", "agent_task",
             "agent_step", "semantic_view", "fusion_dataset", "deliverable", "skill", "skill_run", "skill_approval",
             "notification_channel", "notification_delivery", "domain_workspace", "domain_member", "domain_document",
-            "rag_chunk", "rag_session", "rag_message");
+            "rag_chunk", "rag_session", "rag_message", "cluster_monitor_source", "cluster_metric", "cluster_alert",
+            "cluster_diagnosis", "cluster_inspection", "cluster_inspection_schedule", "asset_record", "asset_issue",
+            "asset_issue_event", "asset_review", "asset_subscription", "model_project", "model_entity", "model_relation",
+            "model_generation", "model_validation", "orchestration_connection", "workflow", "workflow_task",
+            "workflow_dependency", "workflow_run", "workflow_operation", "ai_scenario", "ai_scenario_run",
+            "ai_evaluation");
 
     private final DashboardService dashboards;
     private final JdbcTemplate jdbc;

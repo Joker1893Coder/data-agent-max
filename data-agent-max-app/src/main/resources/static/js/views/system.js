@@ -1,7 +1,7 @@
-import { badge, bindRetry, dataTable, pageHeader, skeletonPage, statCard } from '../core/components.js?v=4.0.0';
-import { icon } from '../core/icons.js?v=4.0.0';
-import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=4.0.0';
-import { escapeHtml, formatDuration, formatNumber } from '../core/utils.js?v=4.0.0';
+import { badge, bindRetry, dataTable, pageHeader, skeletonPage, statCard } from '../core/components.js?v=5.0.0';
+import { icon } from '../core/icons.js?v=5.0.0';
+import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=5.0.0';
+import { escapeHtml, formatDuration, formatNumber } from '../core/utils.js?v=5.0.0';
 
 export async function renderSystem(ctx) {
   const { root, api } = ctx;

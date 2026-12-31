@@ -185,6 +185,12 @@ public class ClusterService {
     @Transactional
     public void delete(long id) {
         findStored(id);
+        jdbc.update("DELETE FROM cluster_inspection_schedule WHERE cluster_id=?", id);
+        jdbc.update("DELETE FROM cluster_inspection WHERE cluster_id=?", id);
+        jdbc.update("DELETE FROM cluster_diagnosis WHERE cluster_id=?", id);
+        jdbc.update("DELETE FROM cluster_alert WHERE cluster_id=?", id);
+        jdbc.update("DELETE FROM cluster_metric WHERE cluster_id=?", id);
+        jdbc.update("DELETE FROM cluster_monitor_source WHERE cluster_id=?", id);
         jdbc.update("DELETE FROM cluster_operation WHERE cluster_id=?", id);
         jdbc.update("DELETE FROM cluster_node WHERE cluster_id=?", id);
         jdbc.update("DELETE FROM cluster_service WHERE cluster_id=?", id);

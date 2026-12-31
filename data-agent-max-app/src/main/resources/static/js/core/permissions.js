@@ -28,7 +28,7 @@ const LEGACY_ACTIONS = Object.freeze({
 
 const ADMIN_RESOURCES = new Set(['datasources', 'models', 'users', 'audit', 'permissions']);
 
-// Offline fallback mirrors the V4 server catalog. Explicit mine policies always
+// Offline fallback mirrors the V4/V5 server catalog. Explicit mine policies always
 // take precedence; ADMIN remains allowed for every resource and action.
 const V4_DEFAULTS = Object.freeze({
   agent: Object.freeze({ ANALYST: 'view execute create', VIEWER: 'view execute', DATA_ENGINEER: 'view execute create', DATA_STEWARD: 'view' }),
@@ -38,6 +38,31 @@ const V4_DEFAULTS = Object.freeze({
   skills: Object.freeze({ ANALYST: 'view execute create edit delete test', VIEWER: 'view', DATA_ENGINEER: 'view execute create edit test', DATA_STEWARD: 'view' }),
   traces: Object.freeze({ ANALYST: 'view export', VIEWER: 'view', DATA_ENGINEER: 'view export', DATA_STEWARD: 'view' }),
   domains: Object.freeze({ ANALYST: 'view create edit', VIEWER: 'view', DATA_ENGINEER: 'view', DATA_STEWARD: 'view create edit delete' }),
+});
+
+const V5_DEFAULTS = Object.freeze({
+  cluster_ops: Object.freeze({
+    ANALYST: 'view download', VIEWER: 'view download', DATA_STEWARD: 'view download',
+    DATA_ENGINEER: 'view execute create edit manage sync test download evaluate',
+  }),
+  assets: Object.freeze({
+    ANALYST: 'view create edit', VIEWER: 'view download',
+    DATA_ENGINEER: 'view execute create edit delete download evaluate',
+    DATA_STEWARD: 'view create edit evaluate manage download',
+  }),
+  modeling: Object.freeze({
+    ANALYST: 'view execute create edit', VIEWER: 'view download',
+    DATA_ENGINEER: 'view execute create edit delete download evaluate',
+    DATA_STEWARD: 'view create edit execute download',
+  }),
+  orchestration: Object.freeze({
+    ANALYST: 'view execute create edit', VIEWER: 'view download', DATA_STEWARD: 'view download',
+    DATA_ENGINEER: 'view execute create edit delete manage sync test activate',
+  }),
+  ai_scenarios: Object.freeze({
+    ANALYST: 'view execute create edit', VIEWER: 'view execute', DATA_STEWARD: 'view execute',
+    DATA_ENGINEER: 'view execute evaluate',
+  }),
 });
 
 export function normalizeRole(role) {
@@ -90,6 +115,10 @@ export function can(subject, action, explicitPolicies) {
   if (V4_DEFAULTS[resource]) {
     if (role === 'ADMIN') return true;
     return (V4_DEFAULTS[resource][role] || '').split(' ').includes(operation);
+  }
+  if (V5_DEFAULTS[resource]) {
+    if (role === 'ADMIN') return true;
+    return (V5_DEFAULTS[resource][role] || '').split(' ').includes(operation);
   }
   const legacyKey = ACTION_ALIASES[action] ? action : `${resource}.${operation}`;
   if (LEGACY_ACTIONS[legacyKey]) return hasRole(role, LEGACY_ACTIONS[legacyKey]);

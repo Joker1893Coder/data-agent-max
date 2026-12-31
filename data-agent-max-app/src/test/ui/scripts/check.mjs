@@ -29,7 +29,7 @@ for (const file of files) {
     failed += 1;
     console.error(`Unversioned browser imports: ${path.relative(staticRoot, file)} -> ${unversioned.join(', ')}`);
   }
-  const stale = source.match(/from\s+['"]\.{1,2}\/[^'"]+\.js\?v=(?!4\.0\.0)[^'"]+['"]/g) || [];
+  const stale = source.match(/from\s+['"]\.{1,2}\/[^'"]+\.js\?v=(?!5\.0\.0)[^'"]+['"]/g) || [];
   if (stale.length) {
     failed += 1;
     console.error(`Stale browser imports: ${path.relative(staticRoot, file)} -> ${stale.join(', ')}`);

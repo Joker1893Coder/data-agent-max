@@ -10,6 +10,8 @@
 >
 > v4 新增自主 Agent、语义视图、融合 RAG、深度交付、技能调度、执行轨迹和领域隔离，见 [v4 七模块使用与运维指南](V4_GUIDE.md) 和 [v4 最终验证报告](V4_VALIDATION.md)。
 >
+> v5 新增集群专业运维、统一资产 360、KIMBALL/SNOWFLAKE/DATA_VAULT 建模、Airflow/DolphinScheduler 编排和 AI 场景中心，见 [v5 使用与运维指南](V5_GUIDE.md)、[v5 接口契约](V5_CONTRACT.md)、[商业软件功能调研](V5_COMMERCIAL_RESEARCH.md) 和 [v5 最终验证报告](V5_VALIDATION.md)。
+>
 > **端口口径**：应用默认值仍是 `8065`；本次交付的当前真实运行地址为 **http://127.0.0.1:8066**。8066 只是当前实例端口，不表示修改了代码默认值，也不需要额外测试端口或测试专用会话入口。
 
 ## 1. 项目定位与诚实边界

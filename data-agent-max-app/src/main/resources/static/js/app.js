@@ -1,32 +1,37 @@
-import { ApiClient } from './core/api.js?v=4.0.0';
-import { icon } from './core/icons.js?v=4.0.0';
-import { field, openModal, skeletonPage, toast, userAvatar } from './core/components.js?v=4.0.0';
-import { escapeHtml, ROLE_LABELS } from './core/utils.js?v=4.0.0';
-import { can, visibleItems } from './core/permissions.js?v=4.0.0';
-import { renderOverview } from './views/overview.js?v=4.0.0';
-import { renderChat } from './views/chat.js?v=4.0.0';
-import { renderSql } from './views/sql.js?v=4.0.0';
-import { renderMetrics } from './views/metrics.js?v=4.0.0';
-import { renderKnowledge } from './views/knowledge.js?v=4.0.0';
-import { renderDashboards } from './views/dashboards.js?v=4.0.0';
-import { renderReports } from './views/reports.js?v=4.0.0';
-import { renderAlerts } from './views/alerts.js?v=4.0.0';
-import { renderDatasources } from './views/datasources.js?v=4.0.0';
-import { renderModels } from './views/models.js?v=4.0.0';
-import { renderUsers } from './views/users.js?v=4.0.0';
-import { renderAudit } from './views/audit.js?v=4.0.0';
-import { renderSystem } from './views/system.js?v=4.0.0';
-import { renderHive } from './views/hive.js?v=4.0.0';
-import { renderGovernance } from './views/governance.js?v=4.0.0';
-import { renderPolicies } from './views/policies.js?v=4.0.0';
-import { renderClusters } from './views/clusters.js?v=4.0.0';
-import { renderAgent } from './views/agent.js?v=4.0.0';
-import { renderSemantic } from './views/semantic.js?v=4.0.0';
-import { renderFusion } from './views/fusion.js?v=4.0.0';
-import { renderDeliverables } from './views/deliverables.js?v=4.0.0';
-import { renderSkills } from './views/skills.js?v=4.0.0';
-import { renderTraces } from './views/traces.js?v=4.0.0';
-import { renderDomains } from './views/domains.js?v=4.0.0';
+import { ApiClient } from './core/api.js?v=5.0.0';
+import { icon } from './core/icons.js?v=5.0.0';
+import { field, openModal, skeletonPage, toast, userAvatar } from './core/components.js?v=5.0.0';
+import { escapeHtml, ROLE_LABELS } from './core/utils.js?v=5.0.0';
+import { can, visibleItems } from './core/permissions.js?v=5.0.0';
+import { renderOverview } from './views/overview.js?v=5.0.0';
+import { renderChat } from './views/chat.js?v=5.0.0';
+import { renderSql } from './views/sql.js?v=5.0.0';
+import { renderMetrics } from './views/metrics.js?v=5.0.0';
+import { renderKnowledge } from './views/knowledge.js?v=5.0.0';
+import { renderDashboards } from './views/dashboards.js?v=5.0.0';
+import { renderReports } from './views/reports.js?v=5.0.0';
+import { renderAlerts } from './views/alerts.js?v=5.0.0';
+import { renderDatasources } from './views/datasources.js?v=5.0.0';
+import { renderModels } from './views/models.js?v=5.0.0';
+import { renderUsers } from './views/users.js?v=5.0.0';
+import { renderAudit } from './views/audit.js?v=5.0.0';
+import { renderSystem } from './views/system.js?v=5.0.0';
+import { renderHive } from './views/hive.js?v=5.0.0';
+import { renderGovernance } from './views/governance.js?v=5.0.0';
+import { renderPolicies } from './views/policies.js?v=5.0.0';
+import { renderClusters } from './views/clusters.js?v=5.0.0';
+import { renderAgent } from './views/agent.js?v=5.0.0';
+import { renderSemantic } from './views/semantic.js?v=5.0.0';
+import { renderFusion } from './views/fusion.js?v=5.0.0';
+import { renderDeliverables } from './views/deliverables.js?v=5.0.0';
+import { renderSkills } from './views/skills.js?v=5.0.0';
+import { renderTraces } from './views/traces.js?v=5.0.0';
+import { renderDomains } from './views/domains.js?v=5.0.0';
+import { renderClusterOps } from './views/cluster-ops.js?v=5.0.0';
+import { renderAssets } from './views/assets.js?v=5.0.0';
+import { renderModeling } from './views/modeling.js?v=5.0.0';
+import { renderOrchestration } from './views/orchestration.js?v=5.0.0';
+import { renderAiScenarios } from './views/ai-scenarios.js?v=5.0.0';
 
 const routes = [
   { path: 'overview', label: '经营概览', description: '核心经营指标与趋势', icon: 'overview', section: '工作台', render: renderOverview },
@@ -37,6 +42,7 @@ const routes = [
   { path: 'semantic', label: '语义视图', description: '口径编译、受控查询与解释', icon: 'metric', section: '数据资产', render: renderSemantic },
   { path: 'fusion', label: '跨源融合与 RAG', description: '有界 Join、本地检索与文档引用', icon: 'lineage', section: '数据资产', render: renderFusion },
   { path: 'domains', label: '业务域与知识隔离', description: '域文档、成员与检索边界', icon: 'domain', section: '数据资产', render: renderDomains },
+  { path: 'assets', label: '统一资产 360', description: '资产搜索、健康评分、问题工作流与评审', icon: 'governance', section: '数据资产', resource: 'assets', render: renderAssets },
   { path: 'knowledge', label: '知识库 / 血缘', description: '业务知识与数据关联', icon: 'knowledge', section: '数据资产', render: renderKnowledge },
   { path: 'hive', label: 'Hive 表与血缘', description: 'CDH 元数据、AI 解读与影响分析', icon: 'hive', section: '数据资产', render: renderHive },
   { path: 'dashboards', label: '可视化看板', description: '经营快照与团队共享', icon: 'dashboard', section: '数据资产', render: renderDashboards },
@@ -48,6 +54,10 @@ const routes = [
   { path: 'alerts', label: '告警中心', description: '指标规则与触发事件', icon: 'alert', section: '分析输出', render: renderAlerts },
   { path: 'datasources', label: '数据源', description: '数据库连接管理', icon: 'database', section: '系统管理', minRole: 'ADMIN', render: renderDatasources },
   { path: 'clusters', label: '集群管理', description: 'CDH 集群、节点、服务与安全操作', icon: 'hive', section: '系统管理', render: renderClusters },
+  { path: 'cluster-ops', label: '集群专业运维', description: '指标趋势、告警诊断与计划巡检', icon: 'system', section: '专业工作台', resource: 'cluster_ops', render: renderClusterOps },
+  { path: 'modeling', label: '数仓建模', description: 'Kimball、Snowflake 与 Data Vault 建模', icon: 'model', section: '专业工作台', render: renderModeling },
+  { path: 'orchestration', label: '任务编排', description: 'DAG、连接、生命周期与下游重试', icon: 'lineage', section: '专业工作台', render: renderOrchestration },
+  { path: 'ai-scenarios', label: 'AI 场景中心', description: '场景运行、历史证据与实测评估', icon: 'sparkles', section: '专业工作台', resource: 'ai_scenarios', render: renderAiScenarios },
   { path: 'models', label: '模型中心', description: '模型配置与默认路由', icon: 'model', section: '系统管理', minRole: 'ADMIN', render: renderModels },
   { path: 'users', label: '用户权限', description: '账户、角色与区域范围', icon: 'users', section: '系统管理', minRole: 'ADMIN', render: renderUsers },
   { path: 'permissions', label: '权限策略', description: '五类角色的资源动作矩阵', icon: 'permission', section: '系统管理', minRole: 'ADMIN', render: renderPolicies },

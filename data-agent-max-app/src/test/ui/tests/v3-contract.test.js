@@ -5,13 +5,13 @@ import { normalizePolicyCatalog } from '../../../main/resources/static/js/views/
 import { dryRunLabel } from '../../../main/resources/static/js/views/clusters.js';
 import { normalizePage } from '../../../main/resources/static/js/core/pagination.js';
 
-test('V4 fallback permission catalog contains 24 resources by 14 actions', () => {
+test('V5 fallback permission catalog contains 29 resources by 14 actions', () => {
   const catalog = normalizePolicyCatalog();
-  assert.equal(catalog.resources.length, 24);
+  assert.equal(catalog.resources.length, 29);
   assert.equal(catalog.actions.length, 14);
-  assert.equal(catalog.resources.length * catalog.actions.length, 336);
+  assert.equal(catalog.resources.length * catalog.actions.length, 406);
   assert.ok(catalog.resources.some((resource) => resource.name === 'clusters'));
-  for (const resource of ['agent', 'semantic', 'fusion', 'deliverables', 'skills', 'traces', 'domains']) {
+  for (const resource of ['agent', 'semantic', 'fusion', 'deliverables', 'skills', 'traces', 'domains', 'cluster_ops', 'assets', 'modeling', 'orchestration', 'ai_scenarios']) {
     assert.ok(catalog.resources.some((item) => item.name === resource), resource);
   }
 });

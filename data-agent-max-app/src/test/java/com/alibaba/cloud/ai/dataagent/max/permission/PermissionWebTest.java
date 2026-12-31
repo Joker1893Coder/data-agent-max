@@ -83,7 +83,7 @@ class PermissionWebTest {
                 .andExpect(jsonPath("$.data.resources[?(@=='hive')]").exists())
                 .andExpect(jsonPath("$.data.resources[?(@=='governance')]").exists())
                 .andExpect(jsonPath("$.data.resources[?(@=='clusters')]").exists());
-        assertThat(PermissionCatalog.resources().size() * PermissionCatalog.actions().size()).isEqualTo(336);
+        assertThat(PermissionCatalog.resources().size() * PermissionCatalog.actions().size()).isEqualTo(406);
         mvc.perform(get("/api/permissions/matrix").param("role", "DATA_STEWARD").header("Authorization", admin))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.data.role").value("DATA_STEWARD"));
         mvc.perform(get("/api/permissions/catalog").header("Authorization", login("analyst")))

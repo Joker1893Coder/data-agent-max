@@ -1,9 +1,9 @@
-import { badge, bindRetry, checkbox, confirmDialog, dataTable, emptyState, field, formValues, openModal, pageHeader, skeletonPage, toast } from '../core/components.js?v=4.0.0';
-import { icon } from '../core/icons.js?v=4.0.0';
-import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=4.0.0';
-import { can } from '../core/permissions.js?v=4.0.0';
-import { escapeHtml, formatDate } from '../core/utils.js?v=4.0.0';
-import { jsonDetails, statusBadge } from './v4-common.js?v=4.0.0';
+import { badge, bindRetry, checkbox, confirmDialog, dataTable, emptyState, field, formValues, openModal, pageHeader, skeletonPage, toast } from '../core/components.js?v=5.0.0';
+import { icon } from '../core/icons.js?v=5.0.0';
+import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=5.0.0';
+import { can } from '../core/permissions.js?v=5.0.0';
+import { escapeHtml, formatDate } from '../core/utils.js?v=5.0.0';
+import { jsonDetails, statusBadge } from './v4-common.js?v=5.0.0';
 
 export function validDomainCode(value) {
   return /^[A-Za-z][A-Za-z0-9_-]{0,79}$/.test(String(value || ''));

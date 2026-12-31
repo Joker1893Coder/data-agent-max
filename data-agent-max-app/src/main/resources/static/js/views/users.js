@@ -1,8 +1,8 @@
-import { badge, bindRetry, checkbox, confirmDialog, dataTable, field, formValues, openModal, pageHeader, skeletonPage, toast, userAvatar } from '../core/components.js?v=4.0.0';
-import { icon } from '../core/icons.js?v=4.0.0';
-import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=4.0.0';
-import { can } from '../core/permissions.js?v=4.0.0';
-import { escapeHtml, formatDate, ROLE_LABELS } from '../core/utils.js?v=4.0.0';
+import { badge, bindRetry, checkbox, confirmDialog, dataTable, field, formValues, openModal, pageHeader, skeletonPage, toast, userAvatar } from '../core/components.js?v=5.0.0';
+import { icon } from '../core/icons.js?v=5.0.0';
+import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=5.0.0';
+import { can } from '../core/permissions.js?v=5.0.0';
+import { escapeHtml, formatDate, ROLE_LABELS } from '../core/utils.js?v=5.0.0';
 
 export async function renderUsers(ctx) {
   const { root, api, state } = ctx;

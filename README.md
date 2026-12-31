@@ -12,6 +12,17 @@
 - **开箱数据**：默认 12 万订单，另有订单明细、3600 客户、720 商品、营销活动、日指标，以及用户、知识、语义、会话、报告、看板、告警和审计等批量演示数据。
 - **美观与易用**：离线原生 ES Modules、响应式布局、暗色主题、键盘跳转、加载/空态/错误反馈，无 CDN 和前端构建依赖。
 
+## v5 商业级大数据智能体全家桶
+
+- **集群专业运维**：CDH 与其他技术集群的指标、告警、阈值/相关性诊断、调优建议、Prometheus 只读采集、定期专业巡检和 HTML 报告。
+- **统一资产 360**：Hive、本地业务表和语义视图统一编目，元数据、Owner/Domain、认证、质量、表/列血缘、健康分、问题状态机、评审与订阅形成治理闭环。
+- **标准化数仓建模**：KIMBALL、SNOWFLAKE、DATA_VAULT 项目、实体、关系、服务端校验、真实元数据 auto-design，以及 H2/PostgreSQL/Hive DDL 生成和下载；DDL 不自动执行。
+- **调度编排与血缘**：Airflow/DolphinScheduler 连接、DAG/任务/依赖、环检测、发布/启停/重试/下线、下游重试、任务 SQL 静态血缘和待评审智能 Plan。
+- **AI 场景中心**：根因、趋势、对比、TopN、预测、合规 RAG、报告七类场景，复用现有 Agent/问数/RAG/预测/交付服务，并以 Golden Questions 记录真实成功、错误、延迟和得分。
+- **统一安全与验收**：新增五个工作台，权限升级为 **29 资源 × 14 动作 = 406 项**；后端 312 项、UI 50 项、JS 模块 40 项和浏览器 33 项最终检查全部通过。
+
+详细说明见 [v5 使用与运维指南](docs/max/V5_GUIDE.md)、[v5 接口契约](docs/max/V5_CONTRACT.md)、[商业软件功能调研](docs/max/V5_COMMERCIAL_RESEARCH.md) 和 [v5 最终验证报告](docs/max/V5_VALIDATION.md)。DEMO、dry-run、loopback 测试和商业调研均不等于外部厂商或生产环境认证。
+
 ## v4 新增能力
 
 - **自主任务闭环**：意图/计划、当前与基期、同环比、三维下钻、验证、一次纠错、结论与回放，步骤和 SQL/Trace 全持久化。
@@ -105,6 +116,10 @@ MAX_AI_API_KEY=...           # 自定义 OpenAI-compatible 服务
 | [v3 最终验证报告](docs/max/V3_VALIDATION.md) | v3 后端、UI、模块、实时 API 与浏览器验收证据 |
 | [v4 七模块使用与运维指南](docs/max/V4_GUIDE.md) | 自主 Agent、语义、融合 RAG、交付、技能、轨迹、领域隔离 |
 | [v4 最终验证报告](docs/max/V4_VALIDATION.md) | 258 项后端、38 项 UI、七工作台浏览器与安全验收证据 |
+| [v5 使用与运维指南](docs/max/V5_GUIDE.md) | 集群运维、统一资产、三种数仓建模、调度编排与 AI 场景 |
+| [v5 接口契约](docs/max/V5_CONTRACT.md) | 五模块 API、安全边界、DEMO/dry-run 与真实外部确认要求 |
+| [v5 商业软件功能调研](docs/max/V5_COMMERCIAL_RESEARCH.md) | 顶级集群、治理、建模、调度与 AI 分析产品的能力参考和差距 |
+| [v5 最终验证报告](docs/max/V5_VALIDATION.md) | 312 项后端、50 项 UI、40 个模块、33 项真实浏览器验收与截图 |
 
 ## 目录
 
@@ -116,6 +131,9 @@ data-agent-max/
 │   │   ├── auth/ + security/    # 登录、会话、CSRF、RBAC、生产守卫
 │   │   ├── query/               # AST 门禁、区域下推、执行、缓存与审计
 │   │   ├── workspace/           # 聊天、SQL、指标、报告、看板等业务 API
+│   │   ├── clusterops/ + assets/ # 集群巡检与统一资产治理
+│   │   ├── modeling/ + orchestration/ # 数仓建模与调度编排
+│   │   ├── aiscenario/          # AI 场景复用、运行证据与实测评估
 │   │   ├── bootstrap/           # 可复现批量数据与自增序列校准
 │   │   └── common/              # 统一响应、异常、Trace、安全头
 │   ├── src/main/resources/

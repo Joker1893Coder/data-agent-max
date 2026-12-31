@@ -1,4 +1,4 @@
-import { escapeHtml } from './utils.js?v=4.0.0';
+import { escapeHtml } from './utils.js?v=5.0.0';
 
 export const PAGE_SIZES = Object.freeze([10, 20, 50]);
 

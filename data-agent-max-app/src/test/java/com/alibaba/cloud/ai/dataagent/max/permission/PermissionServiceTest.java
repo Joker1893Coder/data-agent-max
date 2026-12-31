@@ -67,7 +67,7 @@ class PermissionServiceTest {
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM role_policy", Long.class))
                 .isEqualTo(PermissionCatalog.roles().size() * PermissionCatalog.resources().size()
                         * PermissionCatalog.actions().size());
-        assertThat(PermissionCatalog.resources().size() * PermissionCatalog.actions().size()).isEqualTo(336);
+        assertThat(PermissionCatalog.resources().size() * PermissionCatalog.actions().size()).isEqualTo(406);
         assertThat(service.allows(user(1, "ADMIN"), "users", "delete")).isTrue();
         assertThat(service.allows(user(2, "ANALYST"), "sql", "execute")).isTrue();
         assertThat(service.allows(user(2, "ANALYST"), "users", "view")).isFalse();
@@ -154,7 +154,7 @@ class PermissionServiceTest {
         assertThat(PermissionCatalog.resources()).containsExactly("overview", "chat", "sql", "metrics", "knowledge",
                 "dashboards", "reports", "alerts", "datasources", "models", "users", "audit", "system", "hive",
                 "governance", "clusters", "agent", "semantic", "fusion", "deliverables", "skills", "traces",
-                "domains", "permissions");
+                "domains", "cluster_ops", "assets", "modeling", "orchestration", "ai_scenarios", "permissions");
         assertThat(PermissionCatalog.endpoint("GET", "/api/hive/tables/9").get())
                 .isEqualTo(new PermissionCatalog.EndpointPermission("hive", "view"));
         assertThat(PermissionCatalog.endpoint("PUT", "/api/hive/lineage/9").get())
@@ -196,6 +196,20 @@ class PermissionServiceTest {
                 .isEqualTo(new PermissionCatalog.EndpointPermission("skills", "manage"));
         assertThat(PermissionCatalog.endpoint("PUT", "/api/domains/SALES/members/9").get())
                 .isEqualTo(new PermissionCatalog.EndpointPermission("domains", "manage"));
+        assertThat(PermissionCatalog.endpoint("POST", "/api/cluster-ops/clusters/9/collect").get())
+                .isEqualTo(new PermissionCatalog.EndpointPermission("cluster_ops", "sync"));
+        assertThat(PermissionCatalog.endpoint("PUT", "/api/assets/issues/9").get())
+                .isEqualTo(new PermissionCatalog.EndpointPermission("assets", "edit"));
+        assertThat(PermissionCatalog.endpoint("POST", "/api/modeling/projects/9/generate").get())
+                .isEqualTo(new PermissionCatalog.EndpointPermission("modeling", "execute"));
+        assertThat(PermissionCatalog.endpoint("POST", "/api/orchestration/tasks/9/retry-downstream").get())
+                .isEqualTo(new PermissionCatalog.EndpointPermission("orchestration", "execute"));
+        assertThat(PermissionCatalog.endpoint("POST", "/api/ai-scenarios/ROOT_CAUSE/run").get())
+                .isEqualTo(new PermissionCatalog.EndpointPermission("ai_scenarios", "execute"));
+        assertThat(PermissionCatalog.endpoint("GET", "/api/cluster-ops/inspections/9/download").get())
+                .isEqualTo(new PermissionCatalog.EndpointPermission("cluster_ops", "download"));
+        assertThat(PermissionCatalog.endpoint("GET", "/api/modeling/generations/9/download").get())
+                .isEqualTo(new PermissionCatalog.EndpointPermission("modeling", "download"));
     }
 
     private PermissionDemoSeedService seed(MockEnvironment environment, boolean enabled) {

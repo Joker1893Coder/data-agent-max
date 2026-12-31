@@ -15,9 +15,9 @@ import { validDomainCode } from '../../../main/resources/static/js/views/domains
 const here = path.dirname(fileURLToPath(import.meta.url));
 const staticRoot = path.resolve(here, '../../../main/resources/static');
 
-test('ADMIN fallback allows all 336 policies and mine remains authoritative', () => {
+test('ADMIN fallback allows all 406 policies and mine remains authoritative', () => {
   const catalog = normalizePolicyCatalog();
-  assert.equal(catalog.resources.length * catalog.actions.length, 336);
+  assert.equal(catalog.resources.length * catalog.actions.length, 406);
   for (const resource of catalog.resources) {
     for (const action of catalog.actions) assert.equal(can('ADMIN', `${resource.name}.${action.name}`), true, `${resource.name}.${action.name}`);
   }
@@ -139,7 +139,7 @@ test('all seven workspaces are routed and use mine permissions plus shared pagin
   assert.match(fusion, /modelStatus/);
 });
 
-test('every static entry and relative browser import uses cache version 4.0.0', () => {
+test('every static entry and relative browser import uses cache version 5.0.0', () => {
   const files = [];
   const walk = (directory) => {
     for (const name of readdirSync(directory, { withFileTypes: true })) {
@@ -151,10 +151,10 @@ test('every static entry and relative browser import uses cache version 4.0.0', 
   for (const file of files) {
     const source = readFileSync(file, 'utf8');
     const imports = source.match(/from\s+['"]\.{1,2}\/[^'"]+['"]/g) || [];
-    assert.ok(imports.length === 0 || imports.every((item) => item.includes('.js?v=4.0.0')), `${path.relative(staticRoot, file)}: ${imports.join(', ')}`);
+    assert.ok(imports.length === 0 || imports.every((item) => item.includes('.js?v=5.0.0')), `${path.relative(staticRoot, file)}: ${imports.join(', ')}`);
     assert.doesNotMatch(source, /\?v=3\.0\.1/);
   }
   const index = readFileSync(path.join(staticRoot, 'index.html'), 'utf8');
-  assert.equal((index.match(/\?v=4\.0\.0/g) || []).length, 3);
+  assert.equal((index.match(/\?v=5\.0\.0/g) || []).length, 3);
   assert.doesNotMatch(index, /\?v=3\.0\.1/);
 });

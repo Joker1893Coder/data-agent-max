@@ -26,7 +26,11 @@ public class IdentityInitializer implements ApplicationRunner {
             "bigdata_cluster", "cluster_node", "cluster_service", "cluster_operation", "hive_column_policy",
             "hive_column_lineage", "agent_step", "semantic_view", "fusion_dataset", "deliverable", "skill",
             "skill_run", "skill_approval", "notification_channel", "notification_delivery", "domain_workspace",
-            "domain_document", "rag_chunk", "rag_message");
+            "domain_document", "rag_chunk", "rag_message", "cluster_monitor_source", "cluster_metric",
+            "cluster_alert", "cluster_diagnosis", "asset_record", "asset_issue", "asset_issue_event", "asset_review",
+            "model_project", "model_entity", "model_relation", "model_generation", "model_validation",
+            "orchestration_connection", "workflow", "workflow_task", "workflow_dependency", "workflow_operation",
+            "ai_scenario", "ai_evaluation");
 
     private final JdbcTemplate jdbc;
 
@@ -36,7 +40,7 @@ public class IdentityInitializer implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
-        var calibrated = jdbc.query("SELECT setting_value FROM app_metadata WHERE setting_key='identity_calibration_v4'",
+        var calibrated = jdbc.query("SELECT setting_value FROM app_metadata WHERE setting_key='identity_calibration_v5'",
                 (rs, rowNum) -> rs.getString(1));
         if (!calibrated.isEmpty()) {
             return;
@@ -47,6 +51,6 @@ public class IdentityInitializer implements ApplicationRunner {
             jdbc.execute("ALTER TABLE " + table + " ALTER COLUMN id RESTART WITH " + next);
         }
         jdbc.update("MERGE INTO app_metadata(setting_key,setting_value,updated_at) KEY(setting_key) "
-                + "VALUES('identity_calibration_v4','completed',CURRENT_TIMESTAMP)");
+                + "VALUES('identity_calibration_v5','completed',CURRENT_TIMESTAMP)");
     }
 }

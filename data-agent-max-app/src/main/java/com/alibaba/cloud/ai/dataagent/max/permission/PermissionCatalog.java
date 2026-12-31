@@ -30,7 +30,7 @@ public final class PermissionCatalog {
     private static final List<String> RESOURCES = List.of("overview", "chat", "sql", "metrics", "knowledge",
             "dashboards", "reports", "alerts", "datasources", "models", "users", "audit", "system", "hive",
             "governance", "clusters", "agent", "semantic", "fusion", "deliverables", "skills", "traces", "domains",
-            "permissions");
+            "cluster_ops", "assets", "modeling", "orchestration", "ai_scenarios", "permissions");
 
     private static final List<String> ACTIONS = List.of("view", "execute", "create", "edit", "delete", "test",
             "activate", "evaluate", "download", "manage", "sync", "explain", "feedback", "export");
@@ -114,6 +114,9 @@ public final class PermissionCatalog {
             case "skills" -> only(action, "view", "execute", "create", "edit", "delete", "test");
             case "traces" -> only(action, "view", "export");
             case "domains" -> only(action, "view", "create", "edit");
+            case "cluster_ops" -> only(action, "view", "download");
+            case "assets" -> only(action, "view", "create", "edit");
+            case "modeling", "orchestration", "ai_scenarios" -> only(action, "view", "execute", "create", "edit");
             default -> false;
         };
     }
@@ -130,6 +133,8 @@ public final class PermissionCatalog {
             case "agent", "semantic", "fusion" -> only(action, "view", "execute");
             case "deliverables" -> only(action, "view", "execute", "download");
             case "skills", "traces", "domains" -> only(action, "view");
+            case "cluster_ops", "assets", "modeling", "orchestration" -> only(action, "view", "download");
+            case "ai_scenarios" -> only(action, "view", "execute");
             default -> false;
         };
     }
@@ -149,6 +154,13 @@ public final class PermissionCatalog {
             case "skills" -> only(action, "view", "execute", "create", "edit", "test");
             case "traces" -> only(action, "view", "export");
             case "domains" -> only(action, "view");
+            case "cluster_ops" -> only(action, "view", "execute", "create", "edit", "manage", "sync", "test", "download",
+                    "evaluate");
+            case "assets", "modeling" -> only(action, "view", "execute", "create", "edit", "delete", "download",
+                    "evaluate");
+            case "orchestration" -> only(action, "view", "execute", "create", "edit", "delete", "manage", "sync",
+                    "test", "activate");
+            case "ai_scenarios" -> only(action, "view", "execute", "evaluate");
             default -> false;
         };
     }
@@ -164,6 +176,10 @@ public final class PermissionCatalog {
             case "semantic" -> only(action, "view", "create", "edit");
             case "fusion" -> only(action, "view");
             case "domains" -> only(action, "view", "create", "edit", "delete");
+            case "cluster_ops", "orchestration" -> only(action, "view", "download");
+            case "assets" -> only(action, "view", "create", "edit", "evaluate", "manage", "download");
+            case "modeling" -> only(action, "view", "create", "edit", "execute", "download");
+            case "ai_scenarios" -> only(action, "view", "execute");
             default -> false;
         };
     }
@@ -314,6 +330,69 @@ public final class PermissionCatalog {
                 new Endpoint(HttpMethod.GET, "/api/domains/{code}/members", "domains", "view", parser),
                 new Endpoint(HttpMethod.PUT, "/api/domains/{code}/members/{userId}", "domains", "manage", parser),
                 new Endpoint(HttpMethod.DELETE, "/api/domains/{code}/members/{userId}", "domains", "manage", parser),
+
+                new Endpoint(HttpMethod.GET, "/api/cluster-ops/inspections/{id}/download", "cluster_ops", "download", parser),
+                new Endpoint(HttpMethod.GET, "/api/cluster-ops/**", "cluster_ops", "view", parser),
+                new Endpoint(HttpMethod.POST, "/api/cluster-ops/clusters/{id}/collect", "cluster_ops", "sync", parser),
+                new Endpoint(HttpMethod.POST, "/api/cluster-ops/clusters/{id}/metrics", "cluster_ops", "create", parser),
+                new Endpoint(HttpMethod.POST, "/api/cluster-ops/clusters/{id}/diagnose", "cluster_ops", "evaluate", parser),
+                new Endpoint(HttpMethod.POST, "/api/cluster-ops/clusters/{id}/inspections", "cluster_ops", "create", parser),
+                new Endpoint(HttpMethod.PUT, "/api/cluster-ops/clusters/{id}/schedule", "cluster_ops", "manage", parser),
+                new Endpoint(HttpMethod.POST, "/api/cluster-ops/recommendations/{id}/acknowledge", "cluster_ops", "edit", parser),
+                new Endpoint(HttpMethod.POST, "/api/cluster-ops/sources", "cluster_ops", "create", parser),
+                new Endpoint(HttpMethod.DELETE, "/api/cluster-ops/sources/{id}", "cluster_ops", "delete", parser),
+
+                new Endpoint(HttpMethod.GET, "/api/assets/**", "assets", "view", parser),
+                new Endpoint(HttpMethod.POST, "/api/assets/sync", "assets", "sync", parser),
+                new Endpoint(HttpMethod.PUT, "/api/assets/{assetType}/{id}", "assets", "edit", parser),
+                new Endpoint(HttpMethod.POST, "/api/assets/issues", "assets", "create", parser),
+                new Endpoint(HttpMethod.PUT, "/api/assets/issues/{id}", "assets", "edit", parser),
+                new Endpoint(HttpMethod.POST, "/api/assets/issues/{id}/events", "assets", "create", parser),
+                new Endpoint(HttpMethod.POST, "/api/assets/{assetType}/{id}/reviews", "assets", "create", parser),
+                new Endpoint(HttpMethod.POST, "/api/assets/{assetType}/{id}/subscribe", "assets", "create", parser),
+                new Endpoint(HttpMethod.DELETE, "/api/assets/{assetType}/{id}/subscribe", "assets", "edit", parser),
+
+                new Endpoint(HttpMethod.GET, "/api/modeling/generations/{id}/download", "modeling", "download", parser),
+                new Endpoint(HttpMethod.GET, "/api/modeling/**", "modeling", "view", parser),
+                new Endpoint(HttpMethod.POST, "/api/modeling/projects", "modeling", "create", parser),
+                new Endpoint(HttpMethod.PUT, "/api/modeling/projects/{id}", "modeling", "edit", parser),
+                new Endpoint(HttpMethod.DELETE, "/api/modeling/projects/{id}", "modeling", "delete", parser),
+                new Endpoint(HttpMethod.POST, "/api/modeling/projects/{id}/entities", "modeling", "create", parser),
+                new Endpoint(HttpMethod.PUT, "/api/modeling/entities/{id}", "modeling", "edit", parser),
+                new Endpoint(HttpMethod.DELETE, "/api/modeling/entities/{id}", "modeling", "delete", parser),
+                new Endpoint(HttpMethod.POST, "/api/modeling/projects/{id}/relations", "modeling", "create", parser),
+                new Endpoint(HttpMethod.DELETE, "/api/modeling/relations/{id}", "modeling", "delete", parser),
+                new Endpoint(HttpMethod.POST, "/api/modeling/projects/{id}/validate", "modeling", "evaluate", parser),
+                new Endpoint(HttpMethod.POST, "/api/modeling/projects/{id}/auto-design", "modeling", "execute", parser),
+                new Endpoint(HttpMethod.POST, "/api/modeling/projects/{id}/generate", "modeling", "execute", parser),
+                new Endpoint(HttpMethod.GET, "/api/orchestration/**", "orchestration", "view", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/connections", "orchestration", "create", parser),
+                new Endpoint(HttpMethod.PUT, "/api/orchestration/connections/{id}", "orchestration", "edit", parser),
+                new Endpoint(HttpMethod.DELETE, "/api/orchestration/connections/{id}", "orchestration", "delete", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/connections/{id}/test", "orchestration", "test", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/connections/{id}/sync", "orchestration", "sync", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/workflows", "orchestration", "create", parser),
+                new Endpoint(HttpMethod.PUT, "/api/orchestration/workflows/{id}", "orchestration", "edit", parser),
+                new Endpoint(HttpMethod.DELETE, "/api/orchestration/workflows/{id}", "orchestration", "delete", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/workflows/{id}/tasks", "orchestration", "create", parser),
+                new Endpoint(HttpMethod.PUT, "/api/orchestration/tasks/{id}", "orchestration", "edit", parser),
+                new Endpoint(HttpMethod.DELETE, "/api/orchestration/tasks/{id}", "orchestration", "delete", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/workflows/{id}/dependencies", "orchestration", "create", parser),
+                new Endpoint(HttpMethod.DELETE, "/api/orchestration/dependencies/{id}", "orchestration", "delete", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/workflows/{id}/publish", "orchestration", "manage", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/workflows/{id}/enable", "orchestration", "activate", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/workflows/{id}/disable", "orchestration", "activate", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/workflows/{id}/retry", "orchestration", "execute", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/workflows/{id}/offline", "orchestration", "manage", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/tasks/{id}/retry-downstream", "orchestration", "execute", parser),
+                new Endpoint(HttpMethod.POST, "/api/orchestration/workflows/{id}/plan", "orchestration", "execute", parser),
+
+                new Endpoint(HttpMethod.GET, "/api/ai-scenarios", "ai_scenarios", "view", parser),
+                new Endpoint(HttpMethod.GET, "/api/ai-scenarios/capabilities", "ai_scenarios", "view", parser),
+                new Endpoint(HttpMethod.GET, "/api/ai-scenarios/runs", "ai_scenarios", "view", parser),
+                new Endpoint(HttpMethod.GET, "/api/ai-scenarios/evaluations", "ai_scenarios", "view", parser),
+                new Endpoint(HttpMethod.POST, "/api/ai-scenarios/{code}/run", "ai_scenarios", "execute", parser),
+                new Endpoint(HttpMethod.POST, "/api/ai-scenarios/evaluate", "ai_scenarios", "evaluate", parser),
 
                 new Endpoint(HttpMethod.GET, "/api/governance/**", "governance", "view", parser),
                 new Endpoint(HttpMethod.POST, "/api/governance/domains", "governance", "create", parser),

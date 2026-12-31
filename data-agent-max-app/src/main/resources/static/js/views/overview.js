@@ -1,9 +1,9 @@
-import { barChart, donutChart, lineChart } from '../core/charts.js?v=4.0.0';
-import { badge, bindRetry, dataTable, pageHeader, skeletonPage, statCard } from '../core/components.js?v=4.0.0';
-import { icon } from '../core/icons.js?v=4.0.0';
-import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=4.0.0';
-import { can } from '../core/permissions.js?v=4.0.0';
-import { escapeHtml, formatCurrency, formatDate, formatDuration, formatNumber } from '../core/utils.js?v=4.0.0';
+import { barChart, donutChart, lineChart } from '../core/charts.js?v=5.0.0';
+import { badge, bindRetry, dataTable, pageHeader, skeletonPage, statCard } from '../core/components.js?v=5.0.0';
+import { icon } from '../core/icons.js?v=5.0.0';
+import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=5.0.0';
+import { can } from '../core/permissions.js?v=5.0.0';
+import { escapeHtml, formatCurrency, formatDate, formatDuration, formatNumber } from '../core/utils.js?v=5.0.0';
 
 export async function renderOverview(ctx) {
   const { root, api } = ctx;

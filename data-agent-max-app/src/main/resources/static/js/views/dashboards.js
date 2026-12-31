@@ -1,9 +1,9 @@
-import { lineChart } from '../core/charts.js?v=4.0.0';
-import { badge, bindRetry, checkbox, confirmDialog, emptyState, field, formValues, openModal, pageHeader, skeletonPage, statCard, toast } from '../core/components.js?v=4.0.0';
-import { icon } from '../core/icons.js?v=4.0.0';
-import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=4.0.0';
-import { can } from '../core/permissions.js?v=4.0.0';
-import { escapeHtml, formatCurrency, formatDate, formatNumber, safeJson } from '../core/utils.js?v=4.0.0';
+import { lineChart } from '../core/charts.js?v=5.0.0';
+import { badge, bindRetry, checkbox, confirmDialog, emptyState, field, formValues, openModal, pageHeader, skeletonPage, statCard, toast } from '../core/components.js?v=5.0.0';
+import { icon } from '../core/icons.js?v=5.0.0';
+import { bindPagination, normalizePage, pagination } from '../core/pagination.js?v=5.0.0';
+import { can } from '../core/permissions.js?v=5.0.0';
+import { escapeHtml, formatCurrency, formatDate, formatNumber, safeJson } from '../core/utils.js?v=5.0.0';
 
 export async function renderDashboards(ctx) {
   const { root, api, state } = ctx;
